@@ -190,6 +190,9 @@ flowchart TB
 2. Humanization (Collins/Oxford): run `references/humanization.md` on motivation and explanatory
    prose only. Strong guardrail — never thesaurus-swap module names, representation/network terms,
    or notation; term consistency is mandatory here.
+3. Language consistency (Collins/Oxford): run `references/language-consistency.md` to validate
+   sentence word usage/grammar and give each paragraph a hook, topic, and conclusion; pull module
+   and notation names from the memory word bank and keep them fixed everywhere.
 
 ## Example Bank
 

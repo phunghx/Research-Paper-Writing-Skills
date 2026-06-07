@@ -405,6 +405,9 @@ Local cite:
    `references/citation-verification.md` before finalizing.
 2. Humanization (Collins/Oxford): run `references/humanization.md` on the final prose; keep task,
    method, and challenge terminology fixed.
+3. Language consistency (Collins/Oxford): run `references/language-consistency.md` to validate each
+   sentence's word usage/grammar, give each paragraph a hook/topic/conclusion and the Introduction a
+   hook/topic/summary, and reuse the memory word bank for consistent terminology.
 
 ## Quick Quality Checklist
 
@@ -414,3 +417,4 @@ Local cite:
 4. Are claims in Introduction aligned with experiment evidence?
 5. Is terminology stable across all sections?
 6. Is every cited prior-work claim scite-verified, and the prose humanized without altering terms?
+7. Is each sentence's word usage/grammar dictionary-verified, and does every paragraph have a hook, topic, and conclusion?

@@ -100,6 +100,9 @@ Version 3 local cite:
    `references/citation-verification.md`; weaken or remove unsupported claims.
 2. Humanization (Collins/Oxford): run `references/humanization.md`, but be extra conservative — the
    abstract's technical names must stay identical to the rest of the paper.
+3. Language consistency (Collins/Oxford): run `references/language-consistency.md` to validate each
+   sentence's word usage and grammar; treat the abstract as one block with a clear topic and a
+   summary, and reuse the memory word bank so terms match the rest of the paper exactly.
 
 ## Abstract Quality Checklist
 

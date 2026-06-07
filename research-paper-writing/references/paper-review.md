@@ -87,13 +87,17 @@ Strengthen the adversarial pass with the two MCP engines:
 2. Naturalness / AI-detector review (Collins/Oxford): run `references/humanization.md` to flag
    robotic, templated phrasing and fix it with context-correct word choice, keeping technical terms
    fixed.
+3. Language consistency (Collins/Oxford): run `references/language-consistency.md` to confirm every
+   sentence's word usage/grammar is dictionary-verified, every paragraph has a hook/topic/conclusion
+   and every section a hook/topic/summary, and vocabulary and grammatical structure are consistent
+   paper-wide via the memory word bank.
 
 ## Adversarial Writing Workflow
 
 1. Read the paper as a skeptical reviewer.
 2. Answer every question above with explicit evidence from the paper.
 3. Mark each item as `pass`, `needs revision`, or `needs new experiment`.
-4. Run citation verification (scite) and humanization (Collins/Oxford); mark unchecked items
-   `unverified` if a server is unavailable.
+4. Run citation verification (scite), language consistency (Collins/Oxford), and humanization
+   (Collins/Oxford); mark unchecked items `unverified` if a server is unavailable.
 5. Revise claims, writing, experiments, or method scope accordingly.
 6. Repeat until no major rejection risk remains.

@@ -40,3 +40,6 @@ Avoid framing conclusion around fixable implementation flaws unless they critica
    (`references/citation-verification.md`); do not introduce new unverified claims in the conclusion.
 2. Humanization (Collins/Oxford): run `references/humanization.md` on the summary prose; keep the
    method name and core-insight terminology identical to the rest of the paper.
+3. Language consistency (Collins/Oxford): run `references/language-consistency.md` to validate
+   sentence word usage/grammar and give the conclusion a clear topic and summary; reuse the memory
+   word bank so the restated vocabulary and grammar match the body exactly.

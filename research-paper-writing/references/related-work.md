@@ -40,6 +40,9 @@ Use 2-4 focused topics, for example:
    citation dump by keeping only claims that survive verification.
 2. Humanization (Collins/Oxford): run `references/humanization.md` on the connective prose; keep
    method names and technical terms fixed.
+3. Language consistency (Collins/Oxford): run `references/language-consistency.md` to validate
+   sentence word usage/grammar and give each paragraph a hook, topic, and conclusion; reuse the
+   memory word bank so competitor and method names stay identical throughout.
 
 ## Checklist
 

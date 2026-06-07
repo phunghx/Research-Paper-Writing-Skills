@@ -16,10 +16,15 @@ Two MCP servers are wired into this skill as mandatory verification engines:
 1. **scite** (`mcp__scite__search_literature`) — verify that every citation and factual claim about
    prior work is valid, sound, not retracted, and correctly characterized. Workflow:
    `references/citation-verification.md`.
-2. **Collins/Oxford** (`mcp__collins__find_thesaurus`, `mcp__collins__crawl_oxford_word`,
-   `mcp__collins__crawl_collins_sentences`) — humanize the prose with context-correct word choice
-   and real human usage so the text reads natural and passes AI detectors, while keeping technical
-   terms fixed. Workflow: `references/humanization.md`.
+2. **Collins/Oxford — language consistency** (`mcp__collins__crawl_oxford_word`,
+   `mcp__collins__crawl_collins_sentences`, `mcp__collins__find_thesaurus`) — validate every
+   sentence's word usage and grammar against the dictionary, enforce hook/topic/conclusion at the
+   paragraph level and hook/topic/summary at the section level, and keep vocabulary and grammatical
+   structure consistent across the whole paper via a memory-backed word bank. Workflow:
+   `references/language-consistency.md`.
+3. **Collins/Oxford — humanization** (same tools) — humanize the prose with context-correct word
+   choice and real human usage so the text reads natural and passes AI detectors, while keeping
+   technical terms fixed. Workflow: `references/humanization.md`.
 
 If a server is unavailable, do not silently pass: mark the affected items `unverified` and tell the
 user, per each module's fallback section.
@@ -33,9 +38,13 @@ user, per each module's fallback section.
 5. Check every major claim in Abstract/Introduction against experimental evidence.
 6. Verify all citations and factual claims with scite (`references/citation-verification.md`) after
    drafting any citation-bearing section.
-7. Run a humanization pass with Collins/Oxford (`references/humanization.md`) as the final
+7. Run language-consistency checks with Collins/Oxford (`references/language-consistency.md`) on each
+   section — validate sentence word usage/grammar and the paragraph/section structure.
+8. After finishing a section, flush the verified word bank to memory, then prompt the user to run
+   `/compact` to save context (`references/language-consistency.md`).
+9. Run a humanization pass with Collins/Oxford (`references/humanization.md`) as the final
    sentence-level prose pass, protecting technical terms.
-8. Run final-paper adversarial review with `references/paper-review.md`.
+10. Run final-paper adversarial review with `references/paper-review.md`.
 
 ## Global Principles
 
@@ -50,6 +59,10 @@ user, per each module's fallback section.
 9. Keep formatting consistent and tidy.
 10. Verify every citation with scite before finalizing; never cite a paper not retrieved through it.
 11. Humanize prose with Collins/Oxford while keeping technical terms, method names, and notation fixed.
+12. Validate every sentence's word usage and grammar against Collins/Oxford; give each paragraph a
+    hook, topic sentence, and conclusion, and each section a hook, topic, and summary.
+13. Keep vocabulary and grammatical structure consistent paper-wide via the memory-backed word bank
+    (`references/language-consistency.md`).
 
 ## Paragraph Clarity Check (Important)
 
@@ -84,6 +97,7 @@ Load only the needed section file:
 - Conclusion: `references/conclusion.md`
 - Paper review (Paper Rview): `references/paper-review.md`
 - Citation verification (scite MCP): `references/citation-verification.md`
+- Language consistency (Collins/Oxford MCP): `references/language-consistency.md`
 - Humanization (Collins/Oxford MCP): `references/humanization.md`
 - Paragraph clarity source: `references/does-my-writing-flow-source.md`
 - Example bank index: `references/examples/index.md`
@@ -113,6 +127,8 @@ Use `references/paper-review.md` for the full checklist and workflow.
 7. Do not load all section references (Introduction/Abstract/Related Work/Method/Experiments/Conclusion) at once; load only the specific section guide needed for the current edit target.
 8. Verify every citation and prior-work claim with scite (`references/citation-verification.md`); if the server is unavailable, mark items `unverified` and report it rather than passing silently.
 9. Apply the Collins/Oxford humanization pass (`references/humanization.md`) last; never thesaurus-swap defined technical terms, method names, metrics, or notation.
+10. Validate every sentence against Collins/Oxford and enforce the paragraph/section structure (`references/language-consistency.md`); if the server is unavailable, mark sentences `unverified` and report it.
+11. After each section, persist the verified word bank to memory and prompt the user to run `/compact`; reuse the bank on the next section to keep vocabulary and grammar consistent.
 
 ## Output Contract
 
@@ -124,3 +140,4 @@ When asked to rewrite or draft sections, return:
 4. A claim-evidence map for each major claim in the revised text using `Claim: ... | Evidence: ... | Status: supported/needs evidence`.
 5. A citation-verification map for cited claims using `Claim | Cited paper (DOI) | scite evidence | Status` (`references/citation-verification.md`).
 6. A humanization/word-choice log for prose changes using `Original | Candidates | Source (Collins/Oxford) | Chosen | Reason` (`references/humanization.md`).
+7. A language-consistency report listing sentence-level fixes and the per-level structure check (paragraph hook/topic/conclusion, section hook/topic/summary), plus the word-bank entries added to memory (`references/language-consistency.md`).

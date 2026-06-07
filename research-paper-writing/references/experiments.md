@@ -99,6 +99,9 @@ flowchart TB
    `references/citation-verification.md`; do not misattribute reported numbers to the wrong paper.
 2. Humanization (Collins/Oxford): run `references/humanization.md` on captions and analysis prose;
    keep metric names, dataset names, and numbers exact.
+3. Language consistency (Collins/Oxford): run `references/language-consistency.md` to validate
+   sentence word usage/grammar in caption and analysis prose, give each analysis paragraph a
+   hook/topic/conclusion, and reuse the memory word bank — never alter numbers or metric names.
 
 ## Experimental Rigor Checklist
 
@@ -108,3 +111,4 @@ flowchart TB
 4. Are claims in Abstract/Introduction supported by reported numbers?
 5. Are limitations of evaluation scope explicitly stated?
 6. Are baseline/dataset/metric claims scite-verified, and caption prose humanized without changing numbers?
+7. Is each sentence's word usage/grammar dictionary-verified, with metric names and numbers left exact?
