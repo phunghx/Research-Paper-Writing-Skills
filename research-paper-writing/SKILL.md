@@ -9,6 +9,21 @@ description: Improve academic paper writing quality for ML/CV/NLP-style papers w
 Use this skill to rewrite a research paper into a reviewer-friendly, high-clarity draft.
 Prioritize first-impression quality (figures/tables/layout), logical flow, and evidence-backed claims.
 
+## MCP-Assisted Writing
+
+Two MCP servers are wired into this skill as mandatory verification engines:
+
+1. **scite** (`mcp__scite__search_literature`) — verify that every citation and factual claim about
+   prior work is valid, sound, not retracted, and correctly characterized. Workflow:
+   `references/citation-verification.md`.
+2. **Collins/Oxford** (`mcp__collins__find_thesaurus`, `mcp__collins__crawl_oxford_word`,
+   `mcp__collins__crawl_collins_sentences`) — humanize the prose with context-correct word choice
+   and real human usage so the text reads natural and passes AI detectors, while keeping technical
+   terms fixed. Workflow: `references/humanization.md`.
+
+If a server is unavailable, do not silently pass: mark the affected items `unverified` and tell the
+user, per each module's fallback section.
+
 ## Core Workflow
 
 1. Clarify the paper story before sentence-level edits.
@@ -16,7 +31,11 @@ Prioritize first-impression quality (figures/tables/layout), logical flow, and e
 3. Rewrite paragraph-by-paragraph with one message per paragraph.
 4. Run reverse outlining after writing each section.
 5. Check every major claim in Abstract/Introduction against experimental evidence.
-6. Run final-paper adversarial review with `references/paper-review.md`.
+6. Verify all citations and factual claims with scite (`references/citation-verification.md`) after
+   drafting any citation-bearing section.
+7. Run a humanization pass with Collins/Oxford (`references/humanization.md`) as the final
+   sentence-level prose pass, protecting technical terms.
+8. Run final-paper adversarial review with `references/paper-review.md`.
 
 ## Global Principles
 
@@ -29,6 +48,8 @@ Prioritize first-impression quality (figures/tables/layout), logical flow, and e
 7. Use a clean teaser and pipeline figure.
 8. Use readable, minimal-ink tables.
 9. Keep formatting consistent and tidy.
+10. Verify every citation with scite before finalizing; never cite a paper not retrieved through it.
+11. Humanize prose with Collins/Oxford while keeping technical terms, method names, and notation fixed.
 
 ## Paragraph Clarity Check (Important)
 
@@ -62,6 +83,8 @@ Load only the needed section file:
 - Experiments: `references/experiments.md`
 - Conclusion: `references/conclusion.md`
 - Paper review (Paper Rview): `references/paper-review.md`
+- Citation verification (scite MCP): `references/citation-verification.md`
+- Humanization (Collins/Oxford MCP): `references/humanization.md`
 - Paragraph clarity source: `references/does-my-writing-flow-source.md`
 - Example bank index: `references/examples/index.md`
 
@@ -88,6 +111,8 @@ Use `references/paper-review.md` for the full checklist and workflow.
 5. If a claim cannot be supported by results, weaken or remove the claim.
 6. Before finalizing, append and answer a five-dimension self-review question list, then revise the paper based on unresolved items.
 7. Do not load all section references (Introduction/Abstract/Related Work/Method/Experiments/Conclusion) at once; load only the specific section guide needed for the current edit target.
+8. Verify every citation and prior-work claim with scite (`references/citation-verification.md`); if the server is unavailable, mark items `unverified` and report it rather than passing silently.
+9. Apply the Collins/Oxford humanization pass (`references/humanization.md`) last; never thesaurus-swap defined technical terms, method names, metrics, or notation.
 
 ## Output Contract
 
@@ -97,3 +122,5 @@ When asked to rewrite or draft sections, return:
 2. Revised paragraphs with explicit paragraph roles (opening/challenge/method/advantage/evidence/limitation).
 3. A short self-review checklist covering clarity, flow, terminology consistency, unsupported claims, and missing evidence.
 4. A claim-evidence map for each major claim in the revised text using `Claim: ... | Evidence: ... | Status: supported/needs evidence`.
+5. A citation-verification map for cited claims using `Claim | Cited paper (DOI) | scite evidence | Status` (`references/citation-verification.md`).
+6. A humanization/word-choice log for prose changes using `Original | Candidates | Source (Collins/Oxford) | Chosen | Reason` (`references/humanization.md`).

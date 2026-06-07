@@ -33,9 +33,18 @@ Use 2-4 focused topics, for example:
 3. Do not make Related Work a citation dump.
 4. Do not hide strongest baselines.
 
+## MCP Checks
+
+1. Citations (scite): Related Work is the strongest scite target. Verify every competitor is
+   correctly characterized and not retracted with `references/citation-verification.md`; avoid a
+   citation dump by keeping only claims that survive verification.
+2. Humanization (Collins/Oxford): run `references/humanization.md` on the connective prose; keep
+   method names and technical terms fixed.
+
 ## Checklist
 
 1. Are all strongest/recent competitors covered?
 2. Is each topic connected to your problem setting?
 3. Is your difference explained in technical terms, not marketing terms?
 4. Is citation coverage complete for all core claims?
+5. Is every competitor claim scite-verified (`supported`, not `misattributed`/`retracted`)?

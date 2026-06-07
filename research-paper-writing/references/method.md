@@ -183,6 +183,14 @@ flowchart TB
 
 `Implementation details include hyperparameters (e.g., layer count, feature dimensions), coordinate transforms/normalization, and other practical details. Put them near the end of Method or in a dedicated Implementation Details section.`
 
+## MCP Checks
+
+1. Citations (scite): verify any factual statement about how prior methods behave with
+   `references/citation-verification.md`.
+2. Humanization (Collins/Oxford): run `references/humanization.md` on motivation and explanatory
+   prose only. Strong guardrail — never thesaurus-swap module names, representation/network terms,
+   or notation; term consistency is mandatory here.
+
 ## Example Bank
 
 1. `references/examples/method-examples.md`

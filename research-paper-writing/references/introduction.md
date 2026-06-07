@@ -399,6 +399,13 @@ Local cite:
 12. `references/examples/introduction/pipeline-version-4-observation-driven.md`
 13. `references/examples/introduction/pipeline-not-recommended-abstract-only.md`
 
+## MCP Checks
+
+1. Citations (scite): verify every prior-method failure claim and cited statement with
+   `references/citation-verification.md` before finalizing.
+2. Humanization (Collins/Oxford): run `references/humanization.md` on the final prose; keep task,
+   method, and challenge terminology fixed.
+
 ## Quick Quality Checklist
 
 1. Does the first sentence of each paragraph state its message?
@@ -406,3 +413,4 @@ Local cite:
 3. Are technical challenge, technical reason, and solved mechanism all explicit?
 4. Are claims in Introduction aligned with experiment evidence?
 5. Is terminology stable across all sections?
+6. Is every cited prior-work claim scite-verified, and the prose humanized without altering terms?

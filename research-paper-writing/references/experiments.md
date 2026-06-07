@@ -93,6 +93,13 @@ flowchart TB
 2. Several focused mini-ablations for module-level design choices.
 3. Matching qualitative visual results for each important ablation.
 
+## MCP Checks
+
+1. Citations (scite): verify factual claims about baselines, datasets, and metrics with
+   `references/citation-verification.md`; do not misattribute reported numbers to the wrong paper.
+2. Humanization (Collins/Oxford): run `references/humanization.md` on captions and analysis prose;
+   keep metric names, dataset names, and numbers exact.
+
 ## Experimental Rigor Checklist
 
 1. Are baselines recent and relevant?
@@ -100,3 +107,4 @@ flowchart TB
 3. Is ablation tied to every key design claim?
 4. Are claims in Abstract/Introduction supported by reported numbers?
 5. Are limitations of evaluation scope explicitly stated?
+6. Are baseline/dataset/metric claims scite-verified, and caption prose humanized without changing numbers?
