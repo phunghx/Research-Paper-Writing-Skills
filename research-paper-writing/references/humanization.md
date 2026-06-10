@@ -15,6 +15,9 @@ Tools:
   sentences; judge whether a candidate fits the academic context from its definition and examples.
 - `mcp__collins__crawl_collins_sentences` — a flat list of real human example sentences that model
   natural collocations and phrasing; use the ones matching the intended sense.
+- `mcp__collins__get_writing_style` — the user's stored style-DNA profile (tone, grammar,
+  vocabulary, sentence structure). It defines the target voice: humanize toward the user's own
+  style, not a generic human style.
 
 ## When to Run
 
@@ -39,6 +42,9 @@ settled. Humanize connective and explanatory prose only.
      collocations and phrasing.
 4. **Vary rhythm:** mix sentence lengths and replace templated transitions with context-driven ones
    (cause, contrast, consequence, refinement) drawn from `references/does-my-writing-flow-source.md`.
+5. **Match the style DNA:** check every rewrite against the loaded `get_writing_style` profile
+   (tone, sentence structure, vocabulary register) so the humanized prose sounds like the user, and
+   consistently so across all their papers.
 
 ## Guardrails (Mandatory)
 

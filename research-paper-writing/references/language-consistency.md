@@ -26,6 +26,11 @@ Tools (the only MCP tools this skill uses):
   "demonstrate": "prove — to reveal the existence of" vs "march — public protest"). Pick candidates
   only from the group matching the intended sense, then always re-verify the chosen candidate with
   `crawl_oxford_word`.
+- `mcp__collins__get_writing_style` — returns the user's stored writing-style profile as
+  `[aspect] (updated date)` blocks (e.g., `tone`, `grammar`, `vocabulary`, `sentence_structure`);
+  call with no arguments to load all attributes, or pass `aspect` for one.
+- `mcp__collins__save_writing_style` — saves or updates one style attribute per call
+  (`aspect` + `value`); use it to persist the user's confirmed style patterns across projects.
 
 ## Level 1 — Sentence (word usage + grammar)
 
@@ -80,6 +85,8 @@ Keep the whole paper consistent:
 3. **Content** — no claim, definition, or number contradicts another section. Before finalizing the
    paper, run an explicit cross-section pass: compare data, numbers, claims, definitions, and
    terminology across all sections and fix every contradiction.
+4. **Style** — every section conforms to the loaded style-DNA profile (tone, grammar preferences,
+   vocabulary register, sentence structure); see "Writing Style DNA" below.
 
 ## Word Bank (Claude Memory)
 
@@ -99,6 +106,28 @@ survive `/compact`.
 4. Never overwrite a defined technical term, method name, metric, dataset, or notation with a
    synonym — record it in the bank and keep it fixed everywhere.
 
+## Writing Style DNA (Cross-Project)
+
+Persist the user's personal writing style on the MCP server so it carries across different papers
+and projects — the user's writing DNA. The word bank above is per-paper; the style DNA is
+permanent and paper-independent.
+
+1. **Load** — at the start of every writing session, call `get_writing_style` with no arguments and
+   treat the returned attributes (`tone`, `grammar`, `vocabulary`, `sentence_structure`,
+   `example_N`) as binding style constraints for every rewrite, alongside the dictionary checks.
+2. **Apply** — Level 1–4 rewrites must conform to the loaded profile: voice and sentence-length
+   preferences from `grammar`, register from `vocabulary`, overall tone from `tone`, rhythm and
+   construction patterns from `sentence_structure` and the stored examples.
+3. **Save** — when the user confirms a style choice or a stable recurring pattern emerges
+   (preferred connectives, sentence rhythm, recurring grammar structures, characteristic word
+   choices), persist it with `save_writing_style(aspect, value)` — one aspect per call, using the
+   standard aspect names above. Read the current profile first and refine or extend existing
+   aspects; never save a value that contradicts a stored one without the user's confirmation.
+4. **Relation to the word bank** — word bank = this paper's terms, senses, and patterns (Claude
+   memory, survives `/compact`); style DNA = the user's voice across all papers (MCP server,
+   survives across projects). Technical terms, method names, and notation belong in the word bank,
+   never in the style DNA.
+
 ## Compact Loop (Token Saving)
 
 After finishing the edits for one section:
@@ -116,4 +145,7 @@ grammar stay consistent across the compaction boundary without re-reading the ea
 If the Collins MCP server is unavailable, mark the affected sentences `unverified`, apply manual
 grammar and structure checks (hook/topic/conclusion at paragraph level, hook/topic/summary at
 section level, terminology consistency from the existing bank), and tell the user so they can re-run
-the dictionary checks once the server is connected — do not silently pass.
+the dictionary checks once the server is connected — do not silently pass. The style DNA is also
+unavailable in that case: continue with the last profile already loaded into context (or this
+skill's defaults if none), tell the user, and defer any `save_writing_style` updates until the
+server is back.

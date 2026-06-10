@@ -12,8 +12,9 @@ Prioritize first-impression quality (figures/tables/layout), logical flow, and e
 ## MCP-Assisted Writing
 
 One MCP server — **Collins/Oxford** — is wired into this skill as a mandatory verification engine,
-through exactly three tools: `mcp__collins__crawl_oxford_word`, `mcp__collins__crawl_collins_sentences`,
-and `mcp__collins__find_thesaurus`. Every word and grammar structure in rewritten prose must come
+through exactly five tools: `mcp__collins__crawl_oxford_word`, `mcp__collins__crawl_collins_sentences`,
+`mcp__collins__find_thesaurus`, `mcp__collins__get_writing_style`, and
+`mcp__collins__save_writing_style`. Every word and grammar structure in rewritten prose must come
 from dictionary evidence retrieved through these tools.
 
 1. **Language consistency** — validate every sentence's word usage and grammar against the
@@ -24,6 +25,11 @@ from dictionary evidence retrieved through these tools.
 2. **Humanization** — humanize the prose with context-correct word choice and real human usage so
    the text reads natural and passes AI detectors, while keeping technical terms fixed. This pass is
    a required final step for every section. Workflow: `references/humanization.md`.
+3. **Writing Style DNA** — the user's persistent personal style (tone, grammar preferences,
+   vocabulary register, sentence structure), stored on the MCP server so it carries across
+   different papers and projects. Load it with `get_writing_style` at the start of every writing
+   session and apply it to all rewriting; save confirmed style patterns with `save_writing_style`
+   so the style becomes the user's writing DNA. Workflow: `references/language-consistency.md`.
 
 Citation verification is a **manual** workflow (no MCP): compare every citation-bearing claim
 against the actual cited papers provided by the user. Workflow: `references/citation-verification.md`.
@@ -33,20 +39,23 @@ mark the affected items `unverified` and tell the user, per each module's fallba
 
 ## Core Workflow
 
-1. Clarify the paper story before sentence-level edits.
-2. Use section-specific guidance in `references/`.
-3. Rewrite paragraph-by-paragraph with one message per paragraph.
-4. Run reverse outlining after writing each section.
-5. Check every major claim in Abstract/Introduction against experimental evidence.
-6. Verify all citations and factual claims manually against the actual cited papers
+1. Load the writing-style DNA (`mcp__collins__get_writing_style`, no args) before any rewriting and
+   apply its attributes (tone, grammar, vocabulary, sentence structure) throughout the session.
+2. Clarify the paper story before sentence-level edits.
+3. Use section-specific guidance in `references/`.
+4. Rewrite paragraph-by-paragraph with one message per paragraph.
+5. Run reverse outlining after writing each section.
+6. Check every major claim in Abstract/Introduction against experimental evidence.
+7. Verify all citations and factual claims manually against the actual cited papers
    (`references/citation-verification.md`) after drafting any citation-bearing section.
-7. Run language-consistency checks with Collins/Oxford (`references/language-consistency.md`) on each
+8. Run language-consistency checks with Collins/Oxford (`references/language-consistency.md`) on each
    section — validate sentence word usage/grammar and the paragraph/section structure.
-8. After finishing a section, flush the verified word bank to memory, then prompt the user to run
-   `/compact` to save context (`references/language-consistency.md`).
-9. Run a humanization pass with Collins/Oxford (`references/humanization.md`) as the final
-   sentence-level prose pass, protecting technical terms.
-10. Run final-paper adversarial review with `references/paper-review.md`.
+9. After finishing a section, flush the verified word bank to memory and save any newly confirmed
+   style patterns with `mcp__collins__save_writing_style`, then prompt the user to run `/compact`
+   to save context (`references/language-consistency.md`).
+10. Run a humanization pass with Collins/Oxford (`references/humanization.md`) as the final
+    sentence-level prose pass, protecting technical terms.
+11. Run final-paper adversarial review with `references/paper-review.md`.
 
 ## Global Principles
 
@@ -69,6 +78,10 @@ mark the affected items `unverified` and tell the user, per each module's fallba
 13. Keep vocabulary, grammatical structure, and content consistent paper-wide via the memory-backed
     word bank: the same concept uses the same word everywhere, and no data, number, claim, or
     definition contradicts another section (`references/language-consistency.md`).
+14. Write in the user's persistent style DNA: load it with `get_writing_style` at session start,
+    follow its tone/grammar/vocabulary/sentence-structure attributes in every rewrite, and update
+    it with `save_writing_style` when the user confirms a new stable pattern — so the same personal
+    style carries across all papers and projects.
 
 ## Paragraph Clarity Check (Important)
 
@@ -136,6 +149,8 @@ Use `references/paper-review.md` for the full checklist and workflow.
 10. Validate every word and grammar structure against Collins/Oxford and enforce the paragraph/section structure (`references/language-consistency.md`); if the server is unavailable, mark sentences `unverified` and report it.
 11. After each section, persist the verified word bank to memory and prompt the user to run `/compact`; reuse the bank on the next section to keep vocabulary and grammar consistent.
 12. Before finalizing, run a cross-section consistency pass: compare data, numbers, claims, definitions, and terminology across all sections and fix every contradiction.
+13. Load the style DNA with `get_writing_style` at session start and apply it to all rewriting; if the call fails, tell the user and continue with this skill's defaults — never silently skip the load.
+14. After finishing a section or the paper, persist confirmed style patterns with `save_writing_style` (one aspect per call: tone, grammar, vocabulary, sentence_structure, example_N); read the current profile first and refine existing aspects rather than contradict them.
 
 ## Output Contract
 
@@ -148,3 +163,4 @@ When asked to rewrite or draft sections, return:
 5. A citation-verification map for cited claims using `Claim | Cited paper (DOI) | Evidence (quoted excerpt + source) | Status` (`references/citation-verification.md`).
 6. A humanization/word-choice log for prose changes using `Original | Candidates | Source (Collins/Oxford) | Chosen | Reason` (`references/humanization.md`).
 7. A language-consistency report listing sentence-level fixes and the per-level structure check (paragraph hook/topic/conclusion, section hook/topic/summary), plus the word-bank entries added to memory (`references/language-consistency.md`).
+8. A style-DNA log: which profile aspects were loaded via `get_writing_style`, and any `aspect | new value` pairs saved via `save_writing_style` this session.
