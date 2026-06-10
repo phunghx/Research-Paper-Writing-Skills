@@ -9,11 +9,12 @@ word choice and natural usage.
 
 Tools:
 
-- `mcp__collins__find_thesaurus` — candidate synonyms for a weak/robotic word.
-- `mcp__collins__crawl_oxford_word` — definition, register, and example sentences to confirm a
-  candidate fits the context.
-- `mcp__collins__crawl_collins_sentences` — real human example sentences that model natural
-  collocations and phrasing.
+- `mcp__collins__find_thesaurus` — candidate synonyms for a weak/robotic word, grouped by
+  context/meaning; pick only from the group matching the intended sense.
+- `mcp__collins__crawl_oxford_word` — numbered senses with definitions, grammar labels, and example
+  sentences; judge whether a candidate fits the academic context from its definition and examples.
+- `mcp__collins__crawl_collins_sentences` — a flat list of real human example sentences that model
+  natural collocations and phrasing; use the ones matching the intended sense.
 
 ## When to Run
 
@@ -28,9 +29,10 @@ settled. Humanize connective and explanatory prose only.
    - Generic intensifiers (`very`, `significantly`, `crucial`) used without content.
    - Unnatural or off-register collocations.
 2. **Find a better word (context-correct synonym):**
-   - `mcp__collins__find_thesaurus` to list candidates.
-   - `mcp__collins__crawl_oxford_word` on a candidate to confirm its definition and register match
-     the academic context — never pick a wrong-sense synonym.
+   - `mcp__collins__find_thesaurus` to list candidates; choose only from the context/meaning group
+     that matches the intended sense.
+   - `mcp__collins__crawl_oxford_word` on a candidate to confirm from its definition and example
+     sentences that it fits the academic context — never pick a wrong-sense synonym.
 3. **Model natural usage:**
    - `mcp__collins__crawl_collins_sentences` (plus `mcp__collins__crawl_oxford_word` example
      sentences) to see how the word is actually used by humans, then rewrite to match real

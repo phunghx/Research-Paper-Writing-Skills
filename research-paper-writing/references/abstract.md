@@ -94,10 +94,10 @@ Version 3 local cite:
 3. `references/examples/abstract/template-b.md`
 4. `references/examples/abstract/template-c.md`
 
-## MCP Checks
+## Verification Checks
 
-1. Citations (scite): verify any field/state-of-the-art claim with
-   `references/citation-verification.md`; weaken or remove unsupported claims.
+1. Citations (manual): verify any field/state-of-the-art claim against the actual cited papers
+   using `references/citation-verification.md`; weaken or remove unsupported claims.
 2. Humanization (Collins/Oxford): run `references/humanization.md`, but be extra conservative — the
    abstract's technical names must stay identical to the rest of the paper.
 3. Language consistency (Collins/Oxford): run `references/language-consistency.md` to validate each
@@ -110,4 +110,4 @@ Version 3 local cite:
 2. Are all major claims supported by experiments?
 3. Are technical names self-contained and readable?
 4. Is there any sentence that mixes too many messages?
-5. Are field/state-of-the-art claims scite-verified, and the prose humanized with terms unchanged?
+5. Are field/state-of-the-art claims citation-verified, and the prose humanized with terms unchanged?

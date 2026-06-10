@@ -77,13 +77,14 @@ Use each question to trigger concrete edits before submission.
 4. Do benefits outweigh added complexity and new limitations?
 5. Could reviewers reasonably argue that the net benefit is negative?
 
-## MCP-Based Verification
+## Verification Passes
 
-Strengthen the adversarial pass with the two MCP engines:
+Strengthen the adversarial pass with the Collins MCP engine plus the manual citation pass:
 
-1. Citation validity (scite): run `references/citation-verification.md` over every major claim. This
-   operationalizes the claim-evidence hard rule above — a claim is acceptable only when
-   scite-verified or backed by this paper's own experiments.
+1. Citation validity (manual): run `references/citation-verification.md` over every major claim,
+   comparing against the actual cited papers. This operationalizes the claim-evidence hard rule
+   above — a claim is acceptable only when citation-verified or backed by this paper's own
+   experiments.
 2. Naturalness / AI-detector review (Collins/Oxford): run `references/humanization.md` to flag
    robotic, templated phrasing and fix it with context-correct word choice, keeping technical terms
    fixed.
@@ -97,7 +98,8 @@ Strengthen the adversarial pass with the two MCP engines:
 1. Read the paper as a skeptical reviewer.
 2. Answer every question above with explicit evidence from the paper.
 3. Mark each item as `pass`, `needs revision`, or `needs new experiment`.
-4. Run citation verification (scite), language consistency (Collins/Oxford), and humanization
-   (Collins/Oxford); mark unchecked items `unverified` if a server is unavailable.
+4. Run citation verification (manual, against the actual cited papers), language consistency
+   (Collins/Oxford), and humanization (Collins/Oxford); mark unchecked items `unverified` if the
+   server or a cited paper's text is unavailable.
 5. Revise claims, writing, experiments, or method scope accordingly.
 6. Repeat until no major rejection risk remains.

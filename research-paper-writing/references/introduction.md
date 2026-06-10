@@ -399,10 +399,10 @@ Local cite:
 12. `references/examples/introduction/pipeline-version-4-observation-driven.md`
 13. `references/examples/introduction/pipeline-not-recommended-abstract-only.md`
 
-## MCP Checks
+## Verification Checks
 
-1. Citations (scite): verify every prior-method failure claim and cited statement with
-   `references/citation-verification.md` before finalizing.
+1. Citations (manual): verify every prior-method failure claim and cited statement against the
+   actual cited papers using `references/citation-verification.md` before finalizing.
 2. Humanization (Collins/Oxford): run `references/humanization.md` on the final prose; keep task,
    method, and challenge terminology fixed.
 3. Language consistency (Collins/Oxford): run `references/language-consistency.md` to validate each
@@ -416,5 +416,5 @@ Local cite:
 3. Are technical challenge, technical reason, and solved mechanism all explicit?
 4. Are claims in Introduction aligned with experiment evidence?
 5. Is terminology stable across all sections?
-6. Is every cited prior-work claim scite-verified, and the prose humanized without altering terms?
+6. Is every cited prior-work claim citation-verified, and the prose humanized without altering terms?
 7. Is each sentence's word usage/grammar dictionary-verified, and does every paragraph have a hook, topic, and conclusion?

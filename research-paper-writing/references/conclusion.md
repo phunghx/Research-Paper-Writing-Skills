@@ -34,10 +34,11 @@ Avoid framing conclusion around fixable implementation flaws unless they critica
 3. Experiments show [main gains] across [datasets/settings].
 4. A current limitation is [scope boundary], and extending to [future setting] is an important next step.
 
-## MCP Checks
+## Verification Checks
 
-1. Citations (scite): any restated claim must match what scite already cleared in the body
-   (`references/citation-verification.md`); do not introduce new unverified claims in the conclusion.
+1. Citations (manual): any restated claim must match what citation verification already cleared in
+   the body (`references/citation-verification.md`); do not introduce new unverified claims in the
+   conclusion.
 2. Humanization (Collins/Oxford): run `references/humanization.md` on the summary prose; keep the
    method name and core-insight terminology identical to the rest of the paper.
 3. Language consistency (Collins/Oxford): run `references/language-consistency.md` to validate
