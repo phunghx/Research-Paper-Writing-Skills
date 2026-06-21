@@ -96,8 +96,8 @@ Version 3 local cite:
 
 ## Verification Checks
 
-1. Citations (manual): verify any field/state-of-the-art claim against the actual cited papers
-   using `references/citation-verification.md`; weaken or remove unsupported claims.
+1. Citations (scite-ddg): verify any field/state-of-the-art claim with scite-ddg via
+   `references/citation-verification.md`; weaken or remove unsupported claims.
 2. Humanization (Collins/Oxford): run `references/humanization.md`, but be extra conservative — the
    abstract's technical names must stay identical to the rest of the paper.
 3. Language consistency (Collins/Oxford): run `references/language-consistency.md` to validate each
