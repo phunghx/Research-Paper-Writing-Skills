@@ -18,13 +18,9 @@ Two MCP servers are wired into this skill as mandatory verification engines:
   `mcp__collins__get_writing_style`, `mcp__collins__save_writing_style`) for language consistency,
   humanization, and the cross-project writing-style DNA. Every word and grammar structure in
   rewritten prose must come from dictionary evidence retrieved through these tools.
-- **scite-ddg** — nine tools (`mcp__scite-ddg__search_title`, `mcp__scite-ddg__search_by_content`,
-  `mcp__scite-ddg__get_related_work`, `mcp__scite-ddg__find_citations_for_claim`,
-  `mcp__scite-ddg__validate_content`, `mcp__scite-ddg__validate_reference`,
-  `mcp__scite-ddg__validate_paper`, `mcp__scite-ddg__check_retraction`,
-  `mcp__scite-ddg__generate_bibtex`) for citation and reference checking against authoritative
-  records.
-
+- **scite** (`mcp__scite__search_literature`) — verify that every citation and factual claim about
+   prior work is valid, sound, not retracted, and correctly characterized. Workflow:
+   `references/citation-verification.md`. 
 1. **Language consistency** — validate every sentence's word usage and grammar against the
    dictionary, enforce hook/topic/conclusion at the paragraph level and hook/topic/summary at the
    section level, and keep vocabulary, grammatical structure, and content (data, numbers, claims,
@@ -39,13 +35,9 @@ Two MCP servers are wired into this skill as mandatory verification engines:
    session and apply it to all rewriting; save confirmed style patterns with `save_writing_style`
    so the style becomes the user's writing DNA. Workflow: `references/language-consistency.md`.
 
-Citation verification runs on **scite-ddg**: validate every reference with `validate_reference` /
-`validate_paper`, check retractions with `check_retraction`, and confirm claim support with
-`validate_content`; use `search_title` / `search_by_content` / `get_related_work` /
-`find_citations_for_claim` / `generate_bibtex` to discover real papers and produce BibTeX while
-drafting. Workflow: `references/citation-verification.md`.
+Citation verification runs on **scite**: validate every reference with `mcp__scite__search_literature`. Workflow: `references/citation-verification.md`.
 
-If the Collins or scite-ddg server is unavailable, do not silently pass: mark the affected items
+If the Collins or scite server is unavailable, do not silently pass: mark the affected items
 `unverified` and tell the user, per each module's fallback section.
 
 ## Core Workflow
@@ -57,7 +49,7 @@ If the Collins or scite-ddg server is unavailable, do not silently pass: mark th
 4. Rewrite paragraph-by-paragraph with one message per paragraph.
 5. Run reverse outlining after writing each section.
 6. Check every major claim in Abstract/Introduction against experimental evidence.
-7. Verify all citations and factual claims with scite-ddg (`references/citation-verification.md`)
+7. Verify all citations and factual claims with scite (`references/citation-verification.md`)
    after drafting any citation-bearing section: validate references, check retractions, and confirm
    claim support.
 8. Run language-consistency checks with Collins/Oxford (`references/language-consistency.md`) on each
@@ -80,7 +72,7 @@ If the Collins or scite-ddg server is unavailable, do not silently pass: mark th
 7. Use a clean teaser and pipeline figure.
 8. Use readable, minimal-ink tables.
 9. Keep formatting consistent and tidy.
-10. Never fabricate a citation. Validate every reference with scite-ddg
+10. Never fabricate a citation. Validate every reference with scite
     (`validate_reference`/`validate_paper`) and never cite a paper it reports `NOT_FOUND` or
     `RETRACTED`; confirm claim support with `validate_content` before finalizing
     (`references/citation-verification.md`).
@@ -129,7 +121,7 @@ Load only the needed section file:
 - Experiments: `references/experiments.md`
 - Conclusion: `references/conclusion.md`
 - Paper review (Paper Rview): `references/paper-review.md`
-- Citation verification (scite-ddg MCP): `references/citation-verification.md`
+- Citation verification (scite MCP): `references/citation-verification.md`
 - Language consistency (Collins/Oxford MCP): `references/language-consistency.md`
 - Humanization (Collins/Oxford MCP): `references/humanization.md`
 - Paragraph clarity source: `references/does-my-writing-flow-source.md`
@@ -158,7 +150,7 @@ Use `references/paper-review.md` for the full checklist and workflow.
 5. If a claim cannot be supported by results, weaken or remove the claim.
 6. Before finalizing, append and answer a five-dimension self-review question list, then revise the paper based on unresolved items.
 7. Do not load all section references (Introduction/Abstract/Related Work/Method/Experiments/Conclusion) at once; load only the specific section guide needed for the current edit target.
-8. Verify every citation and prior-work claim with scite-ddg (`references/citation-verification.md`): validate references, check retractions, and confirm claim support; if scite-ddg is unavailable, mark items `unverified` and report it rather than passing silently.
+8. Verify every citation and prior-work claim with scite (`references/citation-verification.md`): validate references, check retractions, and confirm claim support; if scite is unavailable, mark items `unverified` and report it rather than passing silently.
 9. Apply the Collins/Oxford humanization pass (`references/humanization.md`) last on every section — it is required, not optional; never thesaurus-swap defined technical terms, method names, metrics, or notation.
 10. Validate every word and grammar structure against Collins/Oxford and enforce the paragraph/section structure (`references/language-consistency.md`); if the server is unavailable, mark sentences `unverified` and report it.
 11. After each section, persist the verified word bank to memory and prompt the user to run `/compact`; reuse the bank on the next section to keep vocabulary and grammar consistent.
@@ -174,7 +166,7 @@ When asked to rewrite or draft sections, return:
 2. Revised paragraphs with explicit paragraph roles (opening/challenge/method/advantage/evidence/limitation).
 3. A short self-review checklist covering clarity, flow, terminology consistency, unsupported claims, and missing evidence.
 4. A claim-evidence map for each major claim in the revised text using `Claim: ... | Evidence: ... | Status: supported/needs evidence`.
-5. A citation-verification map for cited claims using `Claim | Cited paper (DOI) | scite-ddg verdict | Evidence (snippet/excerpt + source) | Status` (`references/citation-verification.md`).
+5. A citation-verification map for cited claims using `Claim | Cited paper (DOI) | scite verdict | Evidence (snippet/excerpt + source) | Status` (`references/citation-verification.md`).
 6. A humanization/word-choice log for prose changes using `Original | Candidates | Source (Collins/Oxford) | Chosen | Reason` (`references/humanization.md`).
 7. A language-consistency report listing sentence-level fixes and the per-level structure check (paragraph hook/topic/conclusion, section hook/topic/summary), plus the word-bank entries added to memory (`references/language-consistency.md`).
 8. A style-DNA log: which profile aspects were loaded via `get_writing_style`, and any `aspect | new value` pairs saved via `save_writing_style` this session.

@@ -1,32 +1,15 @@
-# Citation Verification Guide (scite-ddg MCP)
+# Citation Verification Guide (scite MCP)
 
 ## Goal
 
 Make sure every citation and every factual claim about prior work is real, sound, not retracted, and
-correctly characterized. The **scite-ddg** MCP server is the primary engine: it validates references
-against authoritative records (Crossref/arXiv), checks retractions, and finds/verifies claim support.
-Never fabricate a citation; never cite a paper that scite-ddg reports as `NOT_FOUND` or `RETRACTED`.
+correctly characterized. The **scite** MCP server is the primary engine: it validates references
+against authoritative records, checks retractions, and finds/verifies claim support.
+Never fabricate a citation; never cite a paper that scite reports as `NOT_FOUND` or `RETRACTED`.
 
-## Tools (scite-ddg)
+## Tools (scite)
 
-- `mcp__scite-ddg__search_title` — locate a known paper by title; returns ranked candidates with
-  DOI, authors, year, venue, abstract, and link.
-- `mcp__scite-ddg__search_by_content` — discover papers by topic/keywords (optional `year_from`
-  filter); same fields as above.
-- `mcp__scite-ddg__get_related_work` — ranked reading list for a topic/abstract, for Related Work
-  or background.
-- `mcp__scite-ddg__find_citations_for_claim` — candidate papers that could support a claim, each
-  with a ready BibTeX entry and a snippet.
-- `mcp__scite-ddg__validate_content` — claim-support verdict `SUPPORTED` / `NO_DIRECT_EVIDENCE`
-  plus source snippets. Decision support, not proof: always read the snippets.
-- `mcp__scite-ddg__validate_reference` — validate BibTeX entries; per-entry verdict
-  `VALID` / `MISMATCH` (a field such as year/author/DOI is wrong — corrected value supplied) /
-  `NOT_FOUND` (likely fabricated or erroneous) / `RETRACTED`, plus a summary count.
-- `mcp__scite-ddg__validate_paper` — audit a whole `.tex`/`.bib`: validates every reference, flags
-  any `\cite` key that lacks a matching entry, returns per-reference verdict + summary.
-- `mcp__scite-ddg__check_retraction` — `RETRACTED` / `OK` / `UNKNOWN` for a `doi` (preferred) or
-  `title`.
-- `mcp__scite-ddg__generate_bibtex` — ready-to-paste BibTeX from a `doi` (most reliable) or `title`.
+- `mcp__scite__search_literature` — Search scientific literature and read full-text content from peer-reviewed papers.
 
 ## When to Run
 
@@ -38,7 +21,7 @@ Run this pass after drafting any section that carries citations or factual claim
 4. Method (statements about how prior methods behave).
 5. Experiments (factual claims about baselines, datasets, metrics).
 
-## Workflow (scite-ddg primary)
+## Workflow (scite primary)
 
 1. **Extract** each claim and its attached citation/reference from the draft into a list.
 2. **Reference correctness** — run `validate_reference` on the BibTeX (or `validate_paper` on the
@@ -59,22 +42,19 @@ Run this pass after drafting any section that carries citations or factual claim
 6. **Generate BibTeX** — use `generate_bibtex` (DOI preferred) to produce a clean entry for any new
    or corrected citation.
 
+7. ****Take a careful look at your bibliography and how you cite papers listed in it. Make sure it is current, and cites recent work. Please cite a variety of different sources of literature. Please do not make excessive citation to arXiv papers, or papers from a single conference series. Do not cite large groups of papers without individually commenting on them. So we discourage " In prior work [1,2,3,4,5,6] …"
+
 ## Discovery While Drafting
 
-Use scite-ddg to attach real citations as you write, not only to audit afterward:
-
-1. `search_title` — locate a specific paper you intend to cite.
-2. `search_by_content` / `get_related_work` — discover competitors and background for Related Work.
-3. `find_citations_for_claim` — attach a real citation to a drafted sentence; verify it actually
-   supports the claim (step 4 above) before citing.
-4. `generate_bibtex` — produce the bibliography entry once a paper is verified.
+Use scite to attach real citations as you write, not only to audit afterward:
+Take a careful look at your bibliography and how you cite papers listed in it. Make sure it is current, and cites recent work. Please cite a variety of different sources of literature. Please do not make excessive citation to arXiv papers, or papers from a single conference series. Do not cite large groups of papers without individually commenting on them. So we discourage " In prior work [1,2,3,4,5,6] …"
 
 ## Output: Citation-Verification Table
 
 Return a table for every claim checked:
 
 ```
-Claim | Cited paper (DOI) | scite-ddg verdict (reference + support) | Evidence (snippet/excerpt + source) | Status
+Claim | Cited paper (DOI) | scite verdict (reference + support) | Evidence (snippet/excerpt + source) | Status
 ```
 
 Status is one of:
@@ -86,7 +66,7 @@ Status is one of:
   weaken/remove the claim.
 - `not_found` — reference `NOT_FOUND`; likely fabricated, remove or replace.
 - `retracted` — reference `RETRACTED`; hard stop, remove the citation and dependent claim.
-- `unverified` — scite-ddg unavailable or the full text needed for a characterization check is
+- `unverified` — scite unavailable or the full text needed for a characterization check is
   missing.
 
 ## Citation Conventions
@@ -99,7 +79,7 @@ Status is one of:
 
 ## Fallback
 
-If the scite-ddg server is unavailable, do not silently pass. Mark the affected claims `unverified`,
+If the scite server is unavailable, do not silently pass. Mark the affected claims `unverified`,
 fall back to a manual comparison against any cited-paper text the user has provided, and tell the
 user which references still need automated checks, so the pass can be re-run once the server is
 connected.
