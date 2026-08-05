@@ -95,8 +95,8 @@ flowchart TB
 
 ## Verification Checks
 
-1. Citations (scite-ddg): verify factual claims about baselines, datasets, and metrics with
-   scite-ddg via `references/citation-verification.md`; do not misattribute reported numbers to the
+1. Citations (scite): verify factual claims about baselines, datasets, and metrics with
+   scite via `references/citation-verification.md`; do not misattribute reported numbers to the
    wrong paper.
 2. Humanization (Collins/Oxford): run `references/humanization.md` on captions and analysis prose;
    keep metric names, dataset names, and numbers exact.

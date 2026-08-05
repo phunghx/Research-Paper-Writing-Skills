@@ -18,9 +18,9 @@ Two MCP servers are wired into this skill as mandatory verification engines:
   `mcp__collins__get_writing_style`, `mcp__collins__save_writing_style`) for language consistency,
   humanization, and the cross-project writing-style DNA. Every word and grammar structure in
   rewritten prose must come from dictionary evidence retrieved through these tools.
-- **scite** (`mcp__scite__search_literature`) — verify that every citation and factual claim about
-   prior work is valid, sound, not retracted, and correctly characterized. Workflow:
-   `references/citation-verification.md`. 
+- **scite** (`mcp__claude_ai_Scite__search_literature`) — verify that every citation and factual
+   claim about prior work is valid, sound, not retracted, and correctly characterized. Workflow:
+   `references/citation-verification.md`.
 1. **Language consistency** — validate every sentence's word usage and grammar against the
    dictionary, enforce hook/topic/conclusion at the paragraph level and hook/topic/summary at the
    section level, and keep vocabulary, grammatical structure, and content (data, numbers, claims,
@@ -35,7 +35,9 @@ Two MCP servers are wired into this skill as mandatory verification engines:
    session and apply it to all rewriting; save confirmed style patterns with `save_writing_style`
    so the style becomes the user's writing DNA. Workflow: `references/language-consistency.md`.
 
-Citation verification runs on **scite**: validate every reference with `mcp__scite__search_literature`. Workflow: `references/citation-verification.md`.
+Citation verification runs on **scite**: retrieve and validate every reference with
+`mcp__claude_ai_Scite__search_literature`, checking `editorialNotices` for retractions and reading
+returned excerpts for claim support. Workflow: `references/citation-verification.md`.
 
 If the Collins or scite server is unavailable, do not silently pass: mark the affected items
 `unverified` and tell the user, per each module's fallback section.
@@ -72,9 +74,9 @@ If the Collins or scite server is unavailable, do not silently pass: mark the af
 7. Use a clean teaser and pipeline figure.
 8. Use readable, minimal-ink tables.
 9. Keep formatting consistent and tidy.
-10. Never fabricate a citation. Validate every reference with scite
-    (`validate_reference`/`validate_paper`) and never cite a paper it reports `NOT_FOUND` or
-    `RETRACTED`; confirm claim support with `validate_content` before finalizing
+10. Never fabricate a citation. Validate every reference with scite (`search_literature`) and never
+    cite a paper it cannot retrieve or one that carries a retraction editorial notice; confirm claim
+    support by reading the returned excerpts before finalizing
     (`references/citation-verification.md`).
 11. Humanize prose with Collins/Oxford as a required final pass on every section, keeping technical
     terms, method names, and notation fixed.
@@ -150,7 +152,7 @@ Use `references/paper-review.md` for the full checklist and workflow.
 5. If a claim cannot be supported by results, weaken or remove the claim.
 6. Before finalizing, append and answer a five-dimension self-review question list, then revise the paper based on unresolved items.
 7. Do not load all section references (Introduction/Abstract/Related Work/Method/Experiments/Conclusion) at once; load only the specific section guide needed for the current edit target.
-8. Verify every citation and prior-work claim with scite (`references/citation-verification.md`): validate references, check retractions, and confirm claim support; if scite is unavailable, mark items `unverified` and report it rather than passing silently.
+8. Verify every citation and prior-work claim with scite (`references/citation-verification.md`): retrieve each reference with `search_literature`, check its `editorialNotices` for retractions, and confirm claim support from the returned excerpts; if scite is unavailable, mark items `unverified` and report it rather than passing silently.
 9. Apply the Collins/Oxford humanization pass (`references/humanization.md`) last on every section — it is required, not optional; never thesaurus-swap defined technical terms, method names, metrics, or notation.
 10. Validate every word and grammar structure against Collins/Oxford and enforce the paragraph/section structure (`references/language-consistency.md`); if the server is unavailable, mark sentences `unverified` and report it.
 11. After each section, persist the verified word bank to memory and prompt the user to run `/compact`; reuse the bank on the next section to keep vocabulary and grammar consistent.

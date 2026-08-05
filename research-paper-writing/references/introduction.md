@@ -401,7 +401,7 @@ Local cite:
 
 ## Verification Checks
 
-1. Citations (scite-ddg): verify every prior-method failure claim and cited statement with scite-ddg
+1. Citations (scite): verify every prior-method failure claim and cited statement with scite
    via `references/citation-verification.md` before finalizing.
 2. Humanization (Collins/Oxford): run `references/humanization.md` on the final prose; keep task,
    method, and challenge terminology fixed.

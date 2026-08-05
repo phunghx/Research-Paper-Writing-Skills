@@ -79,9 +79,9 @@ Use each question to trigger concrete edits before submission.
 
 ## Verification Passes
 
-Strengthen the adversarial pass with the Collins MCP engine plus the scite-ddg citation pass:
+Strengthen the adversarial pass with the Collins MCP engine plus the scite citation pass:
 
-1. Citation validity (scite-ddg): run `references/citation-verification.md` over every major claim —
+1. Citation validity (scite): run `references/citation-verification.md` over every major claim —
    validate references, check retractions, and confirm claim support. This operationalizes the
    claim-evidence hard rule above — a claim is acceptable only when citation-verified or backed by
    this paper's own experiments.
@@ -98,7 +98,7 @@ Strengthen the adversarial pass with the Collins MCP engine plus the scite-ddg c
 1. Read the paper as a skeptical reviewer.
 2. Answer every question above with explicit evidence from the paper.
 3. Mark each item as `pass`, `needs revision`, or `needs new experiment`.
-4. Run citation verification (scite-ddg), language consistency (Collins/Oxford), and humanization
+4. Run citation verification (scite), language consistency (Collins/Oxford), and humanization
    (Collins/Oxford); mark unchecked items `unverified` if a server is unavailable.
 5. Revise claims, writing, experiments, or method scope accordingly.
 6. Repeat until no major rejection risk remains.

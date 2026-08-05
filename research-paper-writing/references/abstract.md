@@ -96,7 +96,7 @@ Version 3 local cite:
 
 ## Verification Checks
 
-1. Citations (scite-ddg): verify any field/state-of-the-art claim with scite-ddg via
+1. Citations (scite): verify any field/state-of-the-art claim with scite via
    `references/citation-verification.md`; weaken or remove unsupported claims.
 2. Humanization (Collins/Oxford): run `references/humanization.md`, but be extra conservative — the
    abstract's technical names must stay identical to the rest of the paper.

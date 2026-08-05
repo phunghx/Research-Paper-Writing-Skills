@@ -35,11 +35,11 @@ Use 2-4 focused topics, for example:
 
 ## Verification Checks
 
-1. Citations (scite-ddg): Related Work is the strongest citation-verification target. Verify every
-   competitor is correctly characterized and not retracted with scite-ddg via
+1. Citations (scite): Related Work is the strongest citation-verification target. Verify every
+   competitor is correctly characterized and not retracted with scite via
    `references/citation-verification.md`; avoid a citation dump by keeping only claims that survive
-   verification. Use `get_related_work` / `search_by_content` to discover competitors and
-   `generate_bibtex` to produce their entries.
+   verification. Use `search_literature` to discover competitors by topic/keywords and to pull the
+   author/year/title/venue/DOI fields for their reference-list entries.
 2. Humanization (Collins/Oxford): run `references/humanization.md` on the connective prose; keep
    method names and technical terms fixed.
 3. Language consistency (Collins/Oxford): run `references/language-consistency.md` to validate

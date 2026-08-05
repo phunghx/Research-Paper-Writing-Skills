@@ -185,7 +185,7 @@ flowchart TB
 
 ## Verification Checks
 
-1. Citations (scite-ddg): verify any factual statement about how prior methods behave with scite-ddg
+1. Citations (scite): verify any factual statement about how prior methods behave with scite
    via `references/citation-verification.md`.
 2. Humanization (Collins/Oxford): run `references/humanization.md` on motivation and explanatory
    prose only. Strong guardrail — never thesaurus-swap module names, representation/network terms,

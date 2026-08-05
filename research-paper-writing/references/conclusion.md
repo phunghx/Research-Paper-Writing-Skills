@@ -36,7 +36,7 @@ Avoid framing conclusion around fixable implementation flaws unless they critica
 
 ## Verification Checks
 
-1. Citations (scite-ddg): any restated claim must match what citation verification already cleared
+1. Citations (scite): any restated claim must match what citation verification already cleared
    in the body (`references/citation-verification.md`); do not introduce new unverified claims in the
    conclusion.
 2. Humanization (Collins/Oxford): run `references/humanization.md` on the summary prose; keep the
