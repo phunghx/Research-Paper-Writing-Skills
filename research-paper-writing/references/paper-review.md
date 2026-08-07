@@ -85,10 +85,16 @@ Strengthen the adversarial pass with the Collins MCP engine plus the scite citat
    validate references, check retractions, and confirm claim support. This operationalizes the
    claim-evidence hard rule above — a claim is acceptable only when citation-verified or backed by
    this paper's own experiments.
-2. Naturalness / AI-detector review (Collins/Oxford): run `references/humanization.md` to flag
+2. Bibliography quality (scite): read the reference list the way a reviewer does, using the
+   Bibliography Quality Rules in `references/citation-verification.md`. Ask: is it current and does
+   it cite recent work; does it draw on a variety of literature rather than one group, one venue, or
+   a pile of arXiv preprints; and does every citation site comment on the work it cites rather than
+   dumping "In prior work [1,2,3,4,5,6] …"? Each failure is a concrete revision item, not a stylistic
+   note — a thin or lopsided bibliography reads as unfamiliarity with the field.
+3. Naturalness / AI-detector review (Collins/Oxford): run `references/humanization.md` to flag
    robotic, templated phrasing and fix it with context-correct word choice, keeping technical terms
    fixed.
-3. Language consistency (Collins/Oxford): run `references/language-consistency.md` to confirm every
+4. Language consistency (Collins/Oxford): run `references/language-consistency.md` to confirm every
    sentence's word usage/grammar is dictionary-verified, every paragraph has a hook/topic/conclusion
    and every section a hook/topic/summary, and vocabulary and grammatical structure are consistent
    paper-wide via the memory word bank.
@@ -98,7 +104,8 @@ Strengthen the adversarial pass with the Collins MCP engine plus the scite citat
 1. Read the paper as a skeptical reviewer.
 2. Answer every question above with explicit evidence from the paper.
 3. Mark each item as `pass`, `needs revision`, or `needs new experiment`.
-4. Run citation verification (scite), language consistency (Collins/Oxford), and humanization
-   (Collins/Oxford); mark unchecked items `unverified` if a server is unavailable.
+4. Run citation verification and the bibliography audit (scite), language consistency
+   (Collins/Oxford), and humanization (Collins/Oxford); mark unchecked items `unverified` if a server
+   is unavailable.
 5. Revise claims, writing, experiments, or method scope accordingly.
 6. Repeat until no major rejection risk remains.

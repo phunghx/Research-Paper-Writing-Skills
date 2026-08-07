@@ -52,8 +52,9 @@ If the Collins or scite server is unavailable, do not silently pass: mark the af
 5. Run reverse outlining after writing each section.
 6. Check every major claim in Abstract/Introduction against experimental evidence.
 7. Verify all citations and factual claims with scite (`references/citation-verification.md`)
-   after drafting any citation-bearing section: validate references, check retractions, and confirm
-   claim support.
+   after drafting any citation-bearing section: validate references, check retractions, confirm
+   claim support, and audit the bibliography for currency, source variety, arXiv/single-venue
+   over-concentration, and uncommented citation groups.
 8. Run language-consistency checks with Collins/Oxford (`references/language-consistency.md`) on each
    section — validate sentence word usage/grammar and the paragraph/section structure.
 9. After finishing a section, flush the verified word bank to memory and save any newly confirmed
@@ -78,15 +79,20 @@ If the Collins or scite server is unavailable, do not silently pass: mark the af
     cite a paper it cannot retrieve or one that carries a retraction editorial notice; confirm claim
     support by reading the returned excerpts before finalizing
     (`references/citation-verification.md`).
-11. Humanize prose with Collins/Oxford as a required final pass on every section, keeping technical
+11. Keep the bibliography itself reviewer-proof: cite current work, draw on a variety of sources
+    rather than one group or venue, cite the peer-reviewed version instead of the preprint where one
+    exists (no excessive arXiv or single-conference-series citation), and never cite a large group of
+    papers without commenting on each one — "In prior work [1,2,3,4,5,6] …" is not acceptable
+    (`references/citation-verification.md`).
+12. Humanize prose with Collins/Oxford as a required final pass on every section, keeping technical
     terms, method names, and notation fixed.
-12. Every word and grammar structure in rewritten prose must be dictionary-verified through the
+13. Every word and grammar structure in rewritten prose must be dictionary-verified through the
     Collins MCP tools; give each paragraph a hook, topic sentence, and conclusion, and each section
     a hook, topic, and summary.
-13. Keep vocabulary, grammatical structure, and content consistent paper-wide via the memory-backed
+14. Keep vocabulary, grammatical structure, and content consistent paper-wide via the memory-backed
     word bank: the same concept uses the same word everywhere, and no data, number, claim, or
     definition contradicts another section (`references/language-consistency.md`).
-14. Write in the user's persistent style DNA: load it with `get_writing_style` at session start,
+15. Write in the user's persistent style DNA: load it with `get_writing_style` at session start,
     follow its tone/grammar/vocabulary/sentence-structure attributes in every rewrite, and update
     it with `save_writing_style` when the user confirms a new stable pattern — so the same personal
     style carries across all papers and projects.
@@ -153,12 +159,13 @@ Use `references/paper-review.md` for the full checklist and workflow.
 6. Before finalizing, append and answer a five-dimension self-review question list, then revise the paper based on unresolved items.
 7. Do not load all section references (Introduction/Abstract/Related Work/Method/Experiments/Conclusion) at once; load only the specific section guide needed for the current edit target.
 8. Verify every citation and prior-work claim with scite (`references/citation-verification.md`): retrieve each reference with `search_literature`, check its `editorialNotices` for retractions, and confirm claim support from the returned excerpts; if scite is unavailable, mark items `unverified` and report it rather than passing silently.
-9. Apply the Collins/Oxford humanization pass (`references/humanization.md`) last on every section — it is required, not optional; never thesaurus-swap defined technical terms, method names, metrics, or notation.
-10. Validate every word and grammar structure against Collins/Oxford and enforce the paragraph/section structure (`references/language-consistency.md`); if the server is unavailable, mark sentences `unverified` and report it.
-11. After each section, persist the verified word bank to memory and prompt the user to run `/compact`; reuse the bank on the next section to keep vocabulary and grammar consistent.
-12. Before finalizing, run a cross-section consistency pass: compare data, numbers, claims, definitions, and terminology across all sections and fix every contradiction.
-13. Load the style DNA with `get_writing_style` at session start and apply it to all rewriting; if the call fails, tell the user and continue with this skill's defaults — never silently skip the load.
-14. After finishing a section or the paper, persist confirmed style patterns with `save_writing_style` (one aspect per call: tone, grammar, vocabulary, sentence_structure, example_N); read the current profile first and refine existing aspects rather than contradict them.
+9. Audit the bibliography as a whole with the Bibliography Quality Rules in `references/citation-verification.md`: check the year distribution and add recent work with `search_literature`; keep sources varied across venues and groups; replace preprint citations with their published versions so arXiv or a single conference series does not dominate the list; and rewrite every uncommented citation group so each cited paper gets its own comment, is cut, or is grouped on an explicitly stated shared property.
+10. Apply the Collins/Oxford humanization pass (`references/humanization.md`) last on every section — it is required, not optional; never thesaurus-swap defined technical terms, method names, metrics, or notation.
+11. Validate every word and grammar structure against Collins/Oxford and enforce the paragraph/section structure (`references/language-consistency.md`); if the server is unavailable, mark sentences `unverified` and report it.
+12. After each section, persist the verified word bank to memory and prompt the user to run `/compact`; reuse the bank on the next section to keep vocabulary and grammar consistent.
+13. Before finalizing, run a cross-section consistency pass: compare data, numbers, claims, definitions, and terminology across all sections and fix every contradiction.
+14. Load the style DNA with `get_writing_style` at session start and apply it to all rewriting; if the call fails, tell the user and continue with this skill's defaults — never silently skip the load.
+15. After finishing a section or the paper, persist confirmed style patterns with `save_writing_style` (one aspect per call: tone, grammar, vocabulary, sentence_structure, example_N); read the current profile first and refine existing aspects rather than contradict them.
 
 ## Output Contract
 
@@ -169,6 +176,7 @@ When asked to rewrite or draft sections, return:
 3. A short self-review checklist covering clarity, flow, terminology consistency, unsupported claims, and missing evidence.
 4. A claim-evidence map for each major claim in the revised text using `Claim: ... | Evidence: ... | Status: supported/needs evidence`.
 5. A citation-verification map for cited claims using `Claim | Cited paper (DOI) | scite verdict | Evidence (snippet/excerpt + source) | Status` (`references/citation-verification.md`).
-6. A humanization/word-choice log for prose changes using `Original | Candidates | Source (Collins/Oxford) | Chosen | Reason` (`references/humanization.md`).
-7. A language-consistency report listing sentence-level fixes and the per-level structure check (paragraph hook/topic/conclusion, section hook/topic/summary), plus the word-bank entries added to memory (`references/language-consistency.md`).
-8. A style-DNA log: which profile aspects were loaded via `get_writing_style`, and any `aspect | new value` pairs saved via `save_writing_style` this session.
+6. A bibliography audit using `Rule | Finding | Affected references / citation sites | Fix applied`, covering currency, source variety, arXiv/single-venue concentration, and uncommented citation groups (`references/citation-verification.md`).
+7. A humanization/word-choice log for prose changes using `Original | Candidates | Source (Collins/Oxford) | Chosen | Reason` (`references/humanization.md`).
+8. A language-consistency report listing sentence-level fixes and the per-level structure check (paragraph hook/topic/conclusion, section hook/topic/summary), plus the word-bank entries added to memory (`references/language-consistency.md`).
+9. A style-DNA log: which profile aspects were loaded via `get_writing_style`, and any `aspect | new value` pairs saved via `save_writing_style` this session.

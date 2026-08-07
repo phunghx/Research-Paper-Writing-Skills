@@ -30,8 +30,12 @@ Use 2-4 focused topics, for example:
 
 1. Do compare mechanisms, assumptions, and failure modes.
 2. Do emphasize the exact gap your method fills.
-3. Do not make Related Work a citation dump.
+3. Do not make Related Work a citation dump. Every cited paper needs its own comment — what it did,
+   what it assumed, or where it fails. Never write "In prior work [1,2,3,4,5,6] …"; if several works
+   share one property, name that property explicitly so the grouped citation carries information.
 4. Do not hide strongest baselines.
+5. Do not build the topic coverage out of one group's papers, one conference series, or a stack of
+   arXiv preprints — cite the published version when one exists, and search across venues.
 
 ## Verification Checks
 
@@ -39,7 +43,9 @@ Use 2-4 focused topics, for example:
    competitor is correctly characterized and not retracted with scite via
    `references/citation-verification.md`; avoid a citation dump by keeping only claims that survive
    verification. Use `search_literature` to discover competitors by topic/keywords and to pull the
-   author/year/title/venue/DOI fields for their reference-list entries.
+   author/year/title/venue/DOI fields for their reference-list entries. Run the Bibliography Quality
+   Rules here first — Related Work is where currency gaps, single-venue concentration, excess arXiv
+   citation, and uncommented citation groups surface.
 2. Humanization (Collins/Oxford): run `references/humanization.md` on the connective prose; keep
    method names and technical terms fixed.
 3. Language consistency (Collins/Oxford): run `references/language-consistency.md` to validate
@@ -53,3 +59,6 @@ Use 2-4 focused topics, for example:
 3. Is your difference explained in technical terms, not marketing terms?
 4. Is citation coverage complete for all core claims?
 5. Is every competitor claim citation-verified (`supported`, not `misattributed`/`retracted`)?
+6. Does every citation site comment on the work it cites, with no bare `[1,2,3,4,5,6]` groups?
+7. Is the coverage current, and spread across venues and groups rather than concentrated in arXiv
+   preprints or a single conference series?

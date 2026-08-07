@@ -402,7 +402,10 @@ Local cite:
 ## Verification Checks
 
 1. Citations (scite): verify every prior-method failure claim and cited statement with scite
-   via `references/citation-verification.md` before finalizing.
+   via `references/citation-verification.md` before finalizing. The Introduction's prior-work
+   sentences are the usual home of citation dumps — replace any "prior methods [1,2,3,4,5,6] …"
+   construction with per-paper comments, a shorter list, or a group whose shared property you state
+   explicitly.
 2. Humanization (Collins/Oxford): run `references/humanization.md` on the final prose; keep task,
    method, and challenge terminology fixed.
 3. Language consistency (Collins/Oxford): run `references/language-consistency.md` to validate each
@@ -417,4 +420,5 @@ Local cite:
 4. Are claims in Introduction aligned with experiment evidence?
 5. Is terminology stable across all sections?
 6. Is every cited prior-work claim citation-verified, and the prose humanized without altering terms?
-7. Is each sentence's word usage/grammar dictionary-verified, and does every paragraph have a hook, topic, and conclusion?
+7. Does every citation site comment on what it cites, instead of stacking uncommented references?
+8. Is each sentence's word usage/grammar dictionary-verified, and does every paragraph have a hook, topic, and conclusion?
