@@ -1,6 +1,6 @@
 ---
 name: research-paper-writing
-description: Improve academic paper writing quality for ML/CV/NLP-style papers with clear section structure, paragraph flow, and reviewer-facing presentation. Use when drafting or revising Abstract, Introduction, Related Work, Method, Experiments, or Conclusion; polishing figures/tables; checking claim-support alignment; or performing self-review before submission.
+description: Improve academic paper writing quality for ML/CV/NLP-style papers with clear section structure, paragraph flow, and reviewer-facing presentation. Use when drafting or revising Abstract, Introduction, Related Work, Method, Experiments, or Conclusion; polishing figures/tables; checking claim-support alignment; rewriting a full draft end-to-end; or performing self-review before submission.
 ---
 # Research Paper Writing
 
@@ -18,8 +18,12 @@ Two MCP servers are wired into this skill as mandatory verification engines:
   `mcp__collins__get_writing_style`, `mcp__collins__save_writing_style`) for language consistency,
   humanization, and the cross-project writing-style DNA. Every word and grammar structure in
   rewritten prose must come from dictionary evidence retrieved through these tools.
-- **scite** (`mcp__claude_ai_Scite__search_literature`) — verify that every citation and factual
-   claim about prior work is valid, sound, not retracted, and correctly characterized. Workflow:
+- **scite** — `mcp__scite__search_literature` verifies that every citation and factual claim about
+   prior work is valid, sound, not retracted, and correctly characterized (read `editorialNotices`,
+   `fulltextExcerpts`, `citations`, and `tally`); the Collection tools
+   (`mcp__scite__search_collections`, `mcp__scite__create_collection`,
+   `mcp__scite__add_dois_to_collection`) hold the paper's verified reference set and make it
+   searchable via `collection_slug`. Keep `limit` at 10–50 per search. Workflow:
    `references/citation-verification.md`.
 1. **Language consistency** — validate every sentence's word usage and grammar against the
    dictionary, enforce hook/topic/conclusion at the paragraph level and hook/topic/summary at the
@@ -36,13 +40,17 @@ Two MCP servers are wired into this skill as mandatory verification engines:
    so the style becomes the user's writing DNA. Workflow: `references/language-consistency.md`.
 
 Citation verification runs on **scite**: retrieve and validate every reference with
-`mcp__claude_ai_Scite__search_literature`, checking `editorialNotices` for retractions and reading
+`mcp__scite__search_literature`, checking `editorialNotices` for retractions and reading
 returned excerpts for claim support. Workflow: `references/citation-verification.md`.
 
 If the Collins or scite server is unavailable, do not silently pass: mark the affected items
 `unverified` and tell the user, per each module's fallback section.
 
 ## Core Workflow
+
+**Mode check first.** Whole-paper rewrite of an existing draft → run `references/rewrite.md` as the
+spine: two gated phases (top-down structure, then bottom-up prose), loading section guides from
+inside it. Single-section drafting or polishing → follow the numbered workflow below directly.
 
 1. Load the writing-style DNA (`mcp__collins__get_writing_style`, no args) before any rewriting and
    apply its attributes (tone, grammar, vocabulary, sentence structure) throughout the session.
@@ -96,6 +104,11 @@ If the Collins or scite server is unavailable, do not silently pass: mark the af
     follow its tone/grammar/vocabulary/sentence-structure attributes in every rewrite, and update
     it with `save_writing_style` when the user confirms a new stable pattern — so the same personal
     style carries across all papers and projects.
+16. Never fabricate a number, result, or citation. When evidence is missing, write
+    `[DATA NEEDED: <what>]` instead of a plausible-looking value, and keep claims no stronger than
+    the evidence: rewrite an over-claim down to what the data shows rather than hedging it.
+17. Never delete content silently. Mark every proposed removal `[SUGGEST CUT: <reason>]` and leave
+    the decision to the user; likewise flag notation clashes instead of renumbering math yourself.
 
 ## Paragraph Clarity Check (Important)
 
@@ -128,6 +141,7 @@ Load only the needed section file:
 - Method: `references/method.md`
 - Experiments: `references/experiments.md`
 - Conclusion: `references/conclusion.md`
+- Whole-paper rewrite (two-phase): `references/rewrite.md`
 - Paper review (Paper Rview): `references/paper-review.md`
 - Citation verification (scite MCP): `references/citation-verification.md`
 - Language consistency (Collins/Oxford MCP): `references/language-consistency.md`
@@ -166,6 +180,8 @@ Use `references/paper-review.md` for the full checklist and workflow.
 13. Before finalizing, run a cross-section consistency pass: compare data, numbers, claims, definitions, and terminology across all sections and fix every contradiction.
 14. Load the style DNA with `get_writing_style` at session start and apply it to all rewriting; if the call fails, tell the user and continue with this skill's defaults — never silently skip the load.
 15. After finishing a section or the paper, persist confirmed style patterns with `save_writing_style` (one aspect per call: tone, grammar, vocabulary, sentence_structure, example_N); read the current profile first and refine existing aspects rather than contradict them.
+16. For a whole-paper rewrite, follow `references/rewrite.md` in order and stop after Phase 1: hand over the contribution list, consistency matrix, issue list, claim-evidence ledger, scite reference ledger, and restructured draft, then start Phase 2 only after the user accepts or amends them. Never merge the two phases, however short the draft.
+17. Treat `[DATA NEEDED: ...]` and `[SUGGEST CUT: ...]` markers as blocking: a rewrite is not complete while any marker is unresolved, and no marker may be resolved by inventing a value.
 
 ## Output Contract
 
@@ -180,3 +196,4 @@ When asked to rewrite or draft sections, return:
 7. A humanization/word-choice log for prose changes using `Original | Candidates | Source (Collins/Oxford) | Chosen | Reason` (`references/humanization.md`).
 8. A language-consistency report listing sentence-level fixes and the per-level structure check (paragraph hook/topic/conclusion, section hook/topic/summary), plus the word-bank entries added to memory (`references/language-consistency.md`).
 9. A style-DNA log: which profile aspects were loaded via `get_writing_style`, and any `aspect | new value` pairs saved via `save_writing_style` this session.
+10. For a whole-paper rewrite, the phase deliverables from `references/rewrite.md`: **Phase 1** — contribution list C1…Cn with evidence pointers, section x contribution consistency matrix, BLOCKING/MAJOR/MINOR issue list, claim-evidence ledger with mismatches, scite reference ledger plus the Collection slug holding the verified DOIs, and the restructured draft with a provisional title; **Phase 2** — final draft, terminology and notation tables, change log, the 5-candidate title scoring table with the recommended title, and the bibliography audit with an APA References section built from scite-returned fields.
